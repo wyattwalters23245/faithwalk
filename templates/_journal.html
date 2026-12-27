@@ -1,0 +1,15 @@
+﻿{% macro editor(categories, entry=none, verse=none) %}
+{% if verse %}<input type="hidden" name="verse_id" value="{{ verse.verse_id }}"><aside class="scripture-context"><span class="badge">{{ verse.reference }}</span><blockquote>{{ verse.verse_text }}</blockquote></aside><h3>My Reflection</h3>{% elif entry and entry.reference %}<aside class="scripture-context"><span class="badge">{{ entry.reference }}</span><blockquote>{{ entry.verse_text }}</blockquote></aside>{% endif %}
+<div class="form-row"><div><label for="title">Entry title</label><input id="title" name="title" value="{{ entry.title if entry else ('Reflection on ' ~ verse.reference if verse else '') }}" placeholder="Give this moment a title" required></div><div><label for="category">Category</label><select id="category" name="category_id" required>{% for category in categories %}<option value="{{ category.category_id }}" {% if (entry and category.category_id == entry.category_id) or (not entry and verse and category.category_name == 'Daily Verse Reflection') %}selected{% endif %}>{{ category.category_name }}</option>{% endfor %}</select></div></div>
+<label for="content">What’s on your heart?</label><textarea id="content" name="content" rows="9" placeholder="This is your space. Begin with a prayer, a thought, or a little gratitude…" required>{{ entry.content if entry else '' }}</textarea>
+<div class="editor-footer"><a class="text-link" href="{{ url_for('journal') }}">Cancel</a><span class="muted">A little honesty is a beautiful beginning.</span><button class="button" type="submit">{{ 'Save changes' if entry else 'Save reflection' }} <span>↗</span></button></div>
+{% endmacro %}
+{% macro entry_card(entry, actions=false) %}
+<article class="card entry" id="entry-{{ entry.entry_id }}" data-entry-date="{{ entry.created_at.strftime('%Y-%m-%d') }}">
+<div class="entry-top"><span class="badge">{{ entry.category_name or 'Uncategorized' }}</span><time datetime="{{ entry.created_at.isoformat() }}">{{ entry.created_at.strftime('%b %d, %Y · %I:%M %p') }}</time></div>
+{% if entry.reference %}<details class="scripture-context"><summary class="badge">{{ entry.reference }}</summary><blockquote>{{ entry.verse_text }}</blockquote></details>{% endif %}<h3>{{ entry.title }}</h3><div class="prose">{{ entry.content }}</div>
+{% if actions %}<div class="entry-actions"><a class="text-link" href="{{ url_for('edit_journal', entry_id=entry.entry_id) }}">Edit reflection ↗</a><form action="{{ url_for('delete_journal', entry_id=entry.entry_id) }}" method="POST" data-delete><button class="delete" type="submit">Delete</button></form></div>{% endif %}
+</article>
+{% endmacro %}
+
+

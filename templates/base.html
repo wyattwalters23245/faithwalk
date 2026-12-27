@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c3aed">
+<title>{% block title %}FaithWalk{% endblock %} · FaithWalk</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="{{ url_for('home') }}"><span class="brand-icon">✝</span> FaithWalk<span class="brand-dot">.</span></a>
+<p class="brand-caption">A LITTLE CLOSER, EVERY DAY</p>
+<a class="button sidebar-write" href="{{ url_for('journal') }}#new-entry"><span aria-hidden="true">＋</span> New reflection</a>
+<p class="nav-label">YOUR SPACE</p>
+<nav aria-label="Main navigation">
+{% for endpoint, label, symbol in [('home', 'My dashboard', '⌂'), ('journal', 'Prayer & reflection', '▤'), ('history', 'History & reports', '▦')] %}
+<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint == 'journal' and request.endpoint == 'edit_journal') %}class="active" aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">{{ symbol }}</span>{{ label }}</a>
+{% endfor %}
+</nav>
+<div class="sidebar-bottom"><span class="small-cross">✝</span><p>Make room for<br><em>what matters.</em></p><span class="muted">Your daily walk with God</span></div>
+<div class="profile"><span class="avatar">FW</span><div>My FaithWalk<small>A space to grow in grace</small></div></div>
+</aside>
+<main>
+<div class="topbar"><span>Your faith. Your story. Your journey.</span><time id="today" datetime="{{ application_today.isoformat() }}">{{ application_today.strftime('%A, %B %d, %Y') }}</time></div>
+{% block content %}{% endblock %}
+<footer>FAITHWALK <span>Made for moments with God.</span></footer>
+</main>
+</body></html>
+

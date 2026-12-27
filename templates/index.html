@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<header class="page-heading"><div><p class="eyebrow">PAUSE. BREATHE. BE PRESENT.</p><h1>Welcome to your quiet place<span>.</span></h1><p>A moment of stillness. A little reflection. Another step in faith.</p></div><a class="button" href="{{ url_for('journal') }}#new-entry">＋ New reflection</a></header>
+<div class="home-grid">
+<section class="verse-card">
+<div class="verse-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><span class="art-cross">✝</span></div>
+<div class="verse-body"><p class="eyebrow">✧ &nbsp; SCRIPTURE FOR YOUR DAY</p>
+{% if verse %}<blockquote>“{{ verse.verse_text }}”</blockquote><p class="reference">{{ verse.reference }}</p>
+{% else %}<h2>A moment in the Word</h2><p>No Bible verse is available yet. Come back soon for your daily scripture.</p>{% endif %}
+{% if verse and verse.verse_id %}<a class="button scripture-reflect" href="{{ url_for('journal', verse_id=verse.verse_id) }}#new-entry">Reflect on Today's Verse</a>{% endif %}<div class="verse-foot"><span>A little truth to carry with you.</span><span aria-hidden="true">✝</span></div></div>
+</section>
+<section class="card devotional"><span class="icon-tile">☼</span><p class="eyebrow">GROW IN GRACE</p><h2>Today’s devotional</h2>{% if verse %}<div class="prose">{{ verse.devotional }}</div>{% else %}<p class="muted">Your daily devotional will appear here when scripture is available.</p>{% endif %}<a class="text-link" href="{{ url_for('journal') }}#new-entry">Reflect on this today <span>↗</span></a></section>
+<section class="card invitation"><div><p class="eyebrow">LET YOUR HEART SPEAK</p><h2>Every prayer has a place here.</h2><p>Capture a grateful moment, bring a prayer to God, or simply write what’s on your heart.</p><a class="button" href="{{ url_for('journal') }}#new-entry">Start a reflection <span>↗</span></a></div><div class="journal-art" aria-hidden="true"><span>✝</span><i></i><i></i><i></i><small>FAITH WALK</small></div></section>
+<a class="card history-link" href="{{ url_for('history') }}"><span class="icon-tile">▦</span><h2>Look how far<br>you’ve come.</h2><p>Revisit your reflections and see the story of your faith unfold.</p><span class="text-link">Explore your journey <span>↗</span></span></a>
+</div>
+{% endblock %}
+

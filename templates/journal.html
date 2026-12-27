@@ -1,0 +1,9 @@
+﻿{% extends "base.html" %}{% from "_journal.html" import editor, entry_card %}
+{% block title %}Prayer & reflection{% endblock %}
+{% block content %}
+<header class="page-heading"><div><p class="eyebrow">WORDS FROM THE HEART</p><h1>Prayer & reflection<span>.</span></h1><p>A space for your prayers, your gratitude, and everything in between.</p></div><a class="button" href="#new-entry">＋ New reflection</a></header>
+<section class="card editor" id="new-entry"><div class="section-heading"><div><p class="eyebrow">MAKE A MOMENT FOR YOU</p><h2>A new reflection</h2></div><span class="icon-tile">✎</span></div><form action="{{ url_for('add_journal') }}" method="POST">{{ editor(categories, verse=reflection_verse) }}</form></section>
+<div class="section-heading"><h2>Your reflections <span class="count">{{ entries|length }}</span></h2><a class="text-link" href="{{ url_for('history') }}">View history ↗</a></div>
+<div class="timeline">{% for entry in entries %}{{ entry_card(entry, true) }}{% else %}<div class="card empty"><span class="icon-tile">▤</span><h3>Your story starts here.</h3><p>Write your first reflection above. There’s no perfect way to begin.</p></div>{% endfor %}</div>
+{% endblock %}
+

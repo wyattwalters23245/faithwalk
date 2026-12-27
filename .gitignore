@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Database backups can hold private journal entries
+backups/
+*.dump
+*.backup

@@ -1,0 +1,6 @@
+﻿{% extends "base.html" %}{% from "_journal.html" import editor %}
+{% block title %}Edit reflection{% endblock %}
+{% block content %}
+<header class="page-heading"><div><p class="eyebrow">CONTINUE YOUR STORY</p><h1>Revisit a reflection<span>.</span></h1><p>Make a little room for a new perspective.</p></div><a class="text-link" href="{{ url_for('journal') }}">← Back to journal</a></header>
+<section class="card editor"><div class="section-heading"><h2>Edit reflection</h2><time class="muted">{{ entry.created_at.strftime('%B %d, %Y') }}</time></div><form action="{{ url_for('update_journal', entry_id=entry.entry_id) }}" method="POST">{{ editor(categories, entry) }}</form></section>
+{% endblock %}
